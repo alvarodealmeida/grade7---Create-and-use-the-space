@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invasion Games Unit: Creating and Using Space</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flow-arrow::after {
+            content: '▼';
+            font-size: 2rem;
+            color: #118AB2;
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .diagram-player {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+        .player-a { background-color: #FF6B6B; }
+        .player-b { background-color: #06D6A0; }
+        .defender { background-color: #073B4C; }
+        .ball {
+            width: 20px;
+            height: 20px;
+            background-color: #FFD166;
+            border-radius: 50%;
+        }
+        .path-arrow {
+            position: absolute;
+            color: #073B4C;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="text-[#073B4C]">
+
+    <header class="bg-[#118AB2] text-white p-8 text-center rounded-b-3xl shadow-lg">
+        <h1 class="text-4xl md:text-6xl font-black tracking-tight">Mastering Space in Invasion Games</h1>
+        <p class="mt-4 text-lg md:text-xl max-w-3xl mx-auto">A Grade 7 unit plan designed to teach the fundamental concepts of creating, recognizing, and exploiting space through tactical play and teamwork.</p>
+        <div class="flex justify-center items-center space-x-8 mt-6">
+            <div class="text-center">
+                <p class="text-4xl font-bold">🎯</p>
+                <p class="font-semibold">Grade 7</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="objectives" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-2">Core Learning Objectives</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">By the end of this unit, students will have developed a comprehensive skillset for intelligent and effective offensive play.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center transform hover:scale-105 transition-transform duration-300">
+                    <p class="text-4xl mb-3">🌌</p>
+                    <h3 class="font-bold text-lg">Identify Space</h3>
+                    <p class="text-sm text-gray-700">Scan the playing area to recognize and utilize open space effectively.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center transform hover:scale-105 transition-transform duration-300">
+                    <p class="text-4xl mb-3">🏃</p>
+                    <h3 class="font-bold text-lg">Perform Movements</h3>
+                    <p class="text-sm text-gray-700">Execute key offensive movements like cutting and leading runs.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center transform hover:scale-105 transition-transform duration-300">
+                    <p class="text-4xl mb-3">🗣️</p>
+                    <h3 class="font-bold text-lg">Communicate</h3>
+                    <p class="text-sm text-gray-700">Use verbal and non-verbal cues to coordinate with teammates.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center transform hover:scale-105 transition-transform duration-300">
+                    <p class="text-4xl mb-3">♟️</p>
+                    <h3 class="font-bold text-lg">Apply Tactics</h3>
+                    <p class="text-sm text-gray-700">Implement strategies like the "give and go" in game situations.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center transform hover:scale-105 transition-transform duration-300">
+                    <p class="text-4xl mb-3">🧠</p>
+                    <h3 class="font-bold text-lg">Analyze & Decide</h3>
+                    <p class="text-sm text-gray-700">Make smart, strategic decisions about movement and passing.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="journey" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-2">The 4-Concept Learning Journey</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">A progressive curriculum that builds skills from foundational concepts to complex, in-game strategic application.</p>
+            <div class="flex flex-col items-center">
+                <div class="w-full max-w-md bg-white rounded-lg shadow-md p-6 mb-4">
+                    <span class="text-sm font-bold text-[#118AB2]">CONCEPT 1</span>
+                    <h3 class="text-xl font-bold">Intro to Space & Movement</h3>
+                    <p class="text-gray-700 mt-1">Students learn to see the field differently, focusing on finding and moving into open areas without the ball.</p>
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="w-full max-w-md bg-white rounded-lg shadow-md p-6 mb-4">
+                     <span class="text-sm font-bold text-[#118AB2]">CONCEPT 2</span>
+                    <h3 class="text-xl font-bold">Offensive Tactics for Individuals</h3>
+                    <p class="text-gray-700 mt-1">Introduction to specific skills like the "give and go" and "leading passes" to create personal space.</p>
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="w-full max-w-md bg-white rounded-lg shadow-md p-6 mb-4">
+                     <span class="text-sm font-bold text-[#118AB2]">CONCEPT 3</span>
+                    <h3 class="text-xl font-bold">Creating Space for Teammates</h3>
+                    <p class="text-gray-700 mt-1">Focus shifts to teamwork, teaching concepts like screening and decoy runs to free up others.</p>
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="w-full max-w-md bg-white rounded-lg shadow-md p-6">
+                     <span class="text-sm font-bold text-[#118AB2]">GAME APPLICATION</span>
+                    <h3 class="text-xl font-bold">Full Game Application & Strategy</h3>
+                    <p class="text-gray-700 mt-1">Students integrate all learned skills into a full game, applying width, depth, and transition play.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tactics" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-2">Key Offensive Tactics Deep Dive</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">These five core tactics are the building blocks for any successful offensive strategy in invasion games.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-1 md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                    <h3 class="font-bold text-xl mb-2">1. The "Give and Go"</h3>
+                    <p class="text-gray-700 mb-4">A simple, yet powerful 2-player move. Player A passes to Player B, then immediately runs into open space to receive a quick return pass, bypassing their defender.</p>
+                    <div class="relative w-full h-48 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center p-4">
+                        <div class="diagram-player player-a" style="position: absolute; left: 10%; top: 35%;">A</div>
+                        <div class="diagram-player defender" style="position: absolute; left: 20%; top: 15%;">D</div>
+                        <div class="diagram-player player-b" style="position: absolute; right: 10%; top: 35%;">B</div>
+                        <div class="path-arrow" style="left: 30%; top: 40%; transform: rotate(15deg);">→</div>
+                        <div class="path-arrow" style="left: 45%; top: 60%; transform: rotate(-30deg);">↘</div>
+                        <div class="path-arrow" style="right: 30%; top: 40%; transform: rotate(165deg);">←</div>
+                    </div>
+                </div>
+                 <div class="lg:col-span-1 md:col-span-1 bg-white rounded-lg shadow-md p-6">
+                    <h3 class="font-bold text-xl mb-2">2. The Screen or "Pick"</h3>
+                    <p class="text-gray-700 mb-4">A selfless team play where a player positions their body to block a defender's path, allowing a teammate to get free.</p>
+                     <div class="relative w-full h-48 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center p-4">
+                        <div class="diagram-player player-a" style="position: absolute; left: 10%; top: 35%;">A</div>
+                         <div class="ball" style="position: absolute; left: 15%; top: 60%;"></div>
+                        <div class="diagram-player defender" style="position: absolute; left: 25%; top: 35%;">D</div>
+                        <div class="diagram-player player-b" style="position: absolute; left: 35%; top: 15%; z-index: 10;">B</div>
+                         <div class="path-arrow" style="left: 18%; top: 15%; transform: rotate(-90deg);">↓</div>
+                    </div>
+                </div>
+                <div class="lg:col-span-1 md:col-span-1 bg-white rounded-lg shadow-md p-6">
+                    <h3 class="font-bold text-xl mb-2">3. Leading the Pass</h3>
+                    <p class="text-gray-700 mb-4">Passing not to where your teammate *is*, but to where they *will be*. This allows the receiver to maintain momentum and attack space quickly.</p>
+                     <div class="relative w-full h-48 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center p-4">
+                        <div class="diagram-player player-a" style="position: absolute; left: 10%; top: 35%;">A</div>
+                        <div class="diagram-player player-b" style="position: absolute; left: 40%; top: 35%;">B</div>
+                        <div class="ball" style="position: absolute; right: 15%; top: 40%;"></div>
+                        <div class="path-arrow" style="left: 60%; top: 40%;">→</div>
+                     </div>
+                </div>
+                <div class="md:col-span-1 bg-white rounded-lg shadow-md p-6">
+                    <h3 class="font-bold text-xl mb-2">4. Value of Off-the-Ball Movement</h3>
+                    <p class="text-gray-700 mb-4">Constant movement without the ball is what truly breaks down a defense. Decoy runs and cuts create confusion and open passing lanes for the entire team.</p>
+                    <div class="chart-container h-64 md:h-72"><canvas id="offBallChart"></canvas></div>
+                </div>
+                <div class="md:col-span-1 bg-white rounded-lg shadow-md p-6">
+                    <h3 class="font-bold text-xl mb-2">5. Spreading the Field</h3>
+                    <p class="text-gray-700 mb-4">Using the full width and depth of the playing area forces the defense to cover more ground, creating natural gaps to attack.</p>
+                    <div class="chart-container h-64 md:h-72"><canvas id="spreadChart"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="application">
+             <h2 class="text-3xl font-bold text-center mb-2">Tactical Application Across Sports</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">While the principles are universal, the importance of each tactic can vary by game. This chart shows a hypothetical emphasis of each skill across different sports.</p>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                 <div class="chart-container h-80 md:h-96"><canvas id="sportsRadarChart"></canvas></div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="text-center p-6 mt-8 bg-[#073B4C] text-white rounded-t-3xl">
+        <p>This infographic visualizes the Grade 7 Unit Plan for Creating and Using Space in Invasion Games.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const wrapLabel = (str, maxWidth) => {
+                if (str.length <= maxWidth) {
+                    return str;
+                }
+                const words = str.split(' ');
+                let lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + ' ' + word).trim().length > maxWidth) {
+                        lines.push(currentLine.trim());
+                        currentLine = word;
+                    } else {
+                        currentLine = (currentLine + ' ' + word).trim();
+                    }
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            };
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                }
+                return label;
+            };
+
+            const defaultChartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#073B4C',
+                            font: {
+                                family: 'Inter',
+                                size: 14,
+                            }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        ticks: { color: '#073B4C', font: { family: 'Inter' } },
+                        grid: { color: '#e0e0e0' }
+                    },
+                    x: {
+                        ticks: { color: '#073B4C', font: { family: 'Inter' } },
+                        grid: { display: false }
+                    },
+                    r: {
+                         angleLines: { color: '#e0e0e0' },
+                         pointLabels: {
+                             color: '#073B4C',
+                             font: { family: 'Inter', size: 12 }
+                         },
+                         grid: { color: '#e0e0e0' },
+                         ticks: {
+                             color: '#073B4C',
+                             backdropColor: 'rgba(255, 255, 255, 0.75)'
+                         }
+                    }
+                }
+            };
+            
+            const palette = {
+                red: '#FF6B6B',
+                yellow: '#FFD166',
+                green: '#06D6A0',
+                blue: '#118AB2',
+                dark: '#073B4C',
+            };
+
+            const offBallCtx = document.getElementById('offBallChart');
+            if (offBallCtx) {
+                new Chart(offBallCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Plays from Off-Ball Movement', 'Plays from Dribbling', 'Set Plays'],
+                        datasets: [{
+                            label: 'Effectiveness of Play Type',
+                            data: [65, 25, 10],
+                            backgroundColor: [palette.green, palette.blue, palette.yellow],
+                            borderColor: '#ffffff',
+                            borderWidth: 4
+                        }]
+                    },
+                    options: {
+                        ...defaultChartOptions,
+                        cutout: '70%',
+                    }
+                });
+            }
+
+            const spreadCtx = document.getElementById('spreadChart');
+            if (spreadCtx) {
+                new Chart(spreadCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Crowded Offense', 'Spread Offense'],
+                        datasets: [{
+                            label: 'Average Available Passing Options',
+                            data: [1.5, 4],
+                            backgroundColor: [palette.red, palette.green],
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        ...defaultChartOptions,
+                        indexAxis: 'y',
+                    }
+                });
+            }
+            
+            const radarCtx = document.getElementById('sportsRadarChart');
+            if (radarCtx) {
+                const originalLabels = [
+                    'Give and Go',
+                    'Leading the Pass',
+                    'Off-the-Ball Movement',
+                    'Screening / Picks',
+                    'Spreading the Field'
+                ];
+
+                const wrappedLabels = originalLabels.map(label => wrapLabel(label, 16));
+
+                new Chart(radarCtx, {
+                    type: 'radar',
+                    data: {
+                        labels: wrappedLabels,
+                        datasets: [{
+                            label: 'Basketball',
+                            data: [8, 7, 9, 10, 8],
+                            fill: true,
+                            backgroundColor: 'rgba(255, 107, 107, 0.2)',
+                            borderColor: palette.red,
+                            pointBackgroundColor: palette.red,
+                        }, {
+                            label: 'Soccer',
+                            data: [9, 10, 9, 3, 10],
+                            fill: true,
+                            backgroundColor: 'rgba(6, 214, 160, 0.2)',
+                            borderColor: palette.green,
+                            pointBackgroundColor: palette.green,
+                        }, {
+                           label: 'Ultimate Frisbee',
+                            data: [7, 9, 10, 5, 9],
+                            fill: true,
+                            backgroundColor: 'rgba(17, 138, 178, 0.2)',
+                            borderColor: palette.blue,
+                            pointBackgroundColor: palette.blue,
+                        }]
+                    },
+                    options: defaultChartOptions
+                });
+            }
+        });
+    </script>
+</body>
+</html>
